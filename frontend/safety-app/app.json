@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "safety-app",
+    "slug": "safety-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourname.safetyapp",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs your location to show you on the map and for safety features.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs your location to provide safety alerts even when the app is in the background.",
+        "NSPhotoLibraryAddUsageDescription": "This app needs access to save recorded videos.",
+        "NSCameraUsageDescription": "Allow Safety-App to access your camera to record evidence.",
+        "NSMicrophoneUsageDescription": "Allow Safety-App to access your microphone for video sound."
+      }
+    },
+
+    "android": {
+      "package": "com.yourname.safetyapp",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "edgeToEdgeEnabled": true
+    },
+
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Safety-App to access your camera to record evidence.",
+          "microphonePermission": "Allow Safety-App to access your microphone for video sound.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Safety-App to use your location for safety tracking."
+        }
+      ],
+      "expo-video",
+      "expo-font"
+    ],
+
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "42fd8dd9-2554-48e0-ba00-a31f6c64328d"
+      }
+    }
+  }
+}
